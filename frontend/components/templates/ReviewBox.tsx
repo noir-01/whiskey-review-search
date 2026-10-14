@@ -84,7 +84,7 @@ const ReviewBox = () => {
     <Box
       sx={{
         width: "100%",
-        height: { xs: "var(--app-height)", md: "100dvh" },
+        height: "var(--content-height, 100dvh)",
         pt: 2,
         pb: { xs: "5vw", sm: "2.5vw", md: 3 },
         maxWidth: "680px",

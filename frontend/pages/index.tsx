@@ -14,7 +14,7 @@ import * as gtag from "../utils/gtag";
 
 export default function Home() {
   const [isSearchBox, setIsSearchBox] = useState(true);
-  const [isNoticeVisible, setIsNoticeVisible] = useState(false);
+  const [noticeHeight, setNoticeHeight] = useState(0);
 
   useEffect(() => {
     window.onbeforeunload = async (event) => {
@@ -43,12 +43,14 @@ export default function Home() {
         display: "flex",
         flexDirection: "column",
         width: "100%",
-        height: "100vh",
+        height: "var(--app-height, 100dvh)",
+        "--notice-height": `${noticeHeight}px`,
+        "--content-height": "calc(var(--app-height, 100dvh) - var(--notice-height))",
         backgroundColor: "#F2EDD7",
         overflow: "hidden",
       }}
     >
-      <NoticeBar onVisibilityChange={setIsNoticeVisible} />
+      <NoticeBar onHeightChange={setNoticeHeight} />
 
       <Grid
         container
@@ -57,6 +59,7 @@ export default function Home() {
           backgroundColor: "#F2EDD7",
           width: "100%",
           flex: 1,
+          minHeight: 0,
           justifyContent: "space-evenly",
           overflow: "auto",
         }}
@@ -89,7 +92,7 @@ export default function Home() {
           sx={{
             display: { xs: "block", md: "none" },
             position: "fixed",
-            top: isNoticeVisible ? "52px" : "16px",
+            top: "calc(var(--notice-height) + 16px)",
             right: "20px",
             backgroundColor: "#F2EDD7",
             cursor: "pointer",

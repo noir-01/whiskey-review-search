@@ -321,13 +321,15 @@ const SearchBox = () => {
           ? { xs: "fixed", md: "relative" }
           : "relative",
 
-        top: isSearchButtonClicked ? 0 : "auto",
+        top: isSearchButtonClicked
+          ? { xs: "var(--notice-height, 0px)", md: 0 }
+          : "auto",
         left: isSearchButtonClicked ? 0 : "auto",
         right: isSearchButtonClicked ? 0 : "auto",
         bottom: isSearchButtonClicked ? 0 : "auto",
 
         height: isSearchButtonClicked
-          ? { xs: "var(--app-height)", md: "100dvh" }
+          ? "var(--content-height, 100dvh)"
           : "auto",
 
         width: isSearchButtonClicked
@@ -882,7 +884,7 @@ const SearchBox = () => {
                     md:
                       data.length === 0
                         ? "auto"
-                        : "calc(100dvh - 464px)",
+                        : "calc(var(--content-height, 100dvh) - 464px)",
                   },
                   maxHeight:
                     data.length === 0
@@ -890,10 +892,10 @@ const SearchBox = () => {
                       : {
                           xs: isOpenSearchTools
                             ? isOtherSearch
-                              ? "max(160px, calc(var(--app-height) - 512px))"
-                              : "max(180px, calc(var(--app-height) - 432px))"
-                            : "max(220px, calc(var(--app-height) - 272px))",
-                          md: "calc(100dvh - 464px)",
+                              ? "max(160px, calc(var(--content-height, 100dvh) - 512px))"
+                              : "max(180px, calc(var(--content-height, 100dvh) - 432px))"
+                            : "max(220px, calc(var(--content-height, 100dvh) - 272px))",
+                          md: "calc(var(--content-height, 100dvh) - 464px)",
                         },
                   transition: ".5s",
                   boxSizing: "border-box",

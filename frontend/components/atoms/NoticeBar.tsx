@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
@@ -8,22 +8,31 @@ import { NoticeData } from "@/types/notice";
 import { fetchNotice } from "@/utils/noticeService";
 
 interface NoticeBarProps {
-  onVisibilityChange?: (visible: boolean) => void;
+  onHeightChange?: (height: number) => void;
 }
 
-const NoticeBar: React.FC<NoticeBarProps> = ({ onVisibilityChange }) => {
+const NoticeBar: React.FC<NoticeBarProps> = ({ onHeightChange }) => {
   const [notice, setNotice] = useState<NoticeData | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  const updateVisibility = useCallback(
-    (visible: boolean) => {
-      setIsVisible(visible);
-      if (onVisibilityChange) {
-        onVisibilityChange(visible);
-      }
-    },
-    [onVisibilityChange]
-  );
+  const barRef = useRef<HTMLDivElement>(null);
+  const updateVisibility = useCallback((visible: boolean) => {
+    setIsVisible(visible);
+  }, []);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!isVisible || !bar) {
+      onHeightChange?.(0);
+      return;
+    }
+
+    const reportHeight = () => onHeightChange?.(bar.getBoundingClientRect().height);
+    reportHeight();
+    const observer = new ResizeObserver(reportHeight);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [isVisible, onHeightChange]);
 
   const checkAndSetNotice = useCallback(async () => {
     try {
@@ -82,7 +91,9 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onVisibilityChange }) => {
 
   return (
     <Box
+      ref={barRef}
       sx={{
+        flexShrink: 0,
         width: "100%",
         backgroundColor: "#755139",
         color: "#FFFFFF",
@@ -104,6 +115,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onVisibilityChange }) => {
           gap: { xs: 1, sm: 1.5 },
           overflow: "hidden",
           flex: 1,
+          minWidth: 0,
           mr: 1,
         }}
       >
@@ -121,6 +133,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onVisibilityChange }) => {
             fontWeight: 500,
             lineHeight: 1.4,
             wordBreak: "break-word",
+            minWidth: 0,
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
@@ -142,7 +155,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onVisibilityChange }) => {
           >
             공지
           </Box>
-          <Box component="span">{notice.message}</Box>
+          <Box component="span" sx={{ minWidth: 0, overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>{notice.message}</Box>
         </Typography>
       </Box>
 
