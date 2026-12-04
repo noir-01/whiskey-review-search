@@ -10,6 +10,7 @@ import Snowfall from "@/components/atoms/Snowfall";
 import ChristmasTree from "@/components/atoms/ChristmasTree";
 import Rainfall from "@/components/atoms/Rainfall";
 import SnowPile from "@/components/atoms/SnowPile";
+import WeatherCredit from "@/components/atoms/WeatherCredit";
 import useWeatherCheck from "@/hooks/useWeatherCheck";
 import { useWeatherStore, useWeatherTheme } from "@/store/Weather";
 
@@ -78,6 +79,7 @@ export default function Home() {
         </>
       )}
       {weather === "rain" && <Rainfall />}
+      <WeatherCredit />
       <NoticeBar onHeightChange={setNoticeHeight} />
 
       {/* 스크롤 영역. 안쪽 Box가 내용 전체 높이를 가지므로 트리가 내용 맨 아래에 붙어 함께 스크롤됨 */}
