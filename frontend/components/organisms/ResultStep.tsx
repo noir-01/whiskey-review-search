@@ -11,6 +11,7 @@ import ElementChart from "@/components/molecules/ElementChart";
 import CustomDialog from "@/components/molecules/CustomDialog";
 import { useReviewStore } from "@/store/MemoReview";
 import { useWhiskeyStore } from "@/store/MemoWhiskey";
+import { useWeatherStore } from "@/store/Weather";
 import type { ElementType, ResultStepProps } from "@/types/review";
 import formattedTodayDate from "@/utils/formattedTodayDate";
 import snackbar from "@/utils/snackbar";
@@ -26,6 +27,7 @@ import TaskAltRoundedIcon from "@mui/icons-material/TaskAltRounded";
 const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
   const { reviewList } = useReviewStore();
   const { whiskey } = useWhiskeyStore();
+  const isSnowing = useWeatherStore((state) => state.isSnowing);
 
   const [isOpenResetCheckDialog, setIsOpenResetCheckDialog] = useState(false);
   const [isOpenPushDialog, setIsOpenPushDialog] = useState(false);
@@ -299,7 +301,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
             onClick={onClick}
             disabled={disabled}
             sx={{
-              color: "#F2EDD7",
+              color: isSnowing ? "#F2EDD7" : "#755139",
               fontWeight: 700,
               textTransform: "none",
               svg: { mr: 0.5 },
