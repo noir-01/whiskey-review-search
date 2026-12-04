@@ -13,15 +13,16 @@ import ResultStep from "@/components/organisms/ResultStep";
 import ReviewStepper from "@/components/organisms/ReviewStepper";
 import { useReviewStore } from "@/store/MemoReview";
 import { useWhiskeyStore } from "@/store/MemoWhiskey";
-import { useWeatherStore } from "@/store/Weather";
+import { useWeatherStore, useWeatherTheme } from "@/store/Weather";
 import snackbar from "@/utils/snackbar";
 import Autocomplete from "@mui/material/Autocomplete";
 import { useQuery } from "@tanstack/react-query";
 import { TextField } from "@mui/material";
 
 const ReviewBox = () => {
-  const isSnowing = useWeatherStore((state) => state.isSnowing);
-  const titleColor = isSnowing ? "#F2EDD7" : "#755139";
+  const isSnowing = useWeatherStore((state) => state.weather === "snow");
+  const theme = useWeatherTheme();
+  const titleColor = theme.text;
   const { resetReviewList } = useReviewStore();
   const { whiskey, resetWhiskey, updateWhiskey } = useWhiskeyStore();
 
@@ -252,10 +253,10 @@ const ReviewBox = () => {
                         color: titleColor,
                         opacity: activeStep === index ? 1 : 0.4,
                       },
-                      ...(isSnowing && {
+                      ...(theme.isDark && {
                         ".MuiStepIcon-text": { fill: "#755139" },
                         ".MuiStepLabel-label, .MuiStepLabel-label.Mui-active, .MuiStepLabel-label.Mui-completed":
-                          { color: "#F2EDD7" },
+                          { color: theme.text },
                       }),
                     }}
                   >

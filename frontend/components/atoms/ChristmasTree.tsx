@@ -55,7 +55,7 @@ const ChristmasTree = () => {
         display: { xs: "none", md: "block" },
         position: "fixed",
         left: 24,
-        bottom: 16,
+        bottom: 28,
         zIndex: 4,
         m: 0,
         pointerEvents: "none",

@@ -21,7 +21,7 @@ import type { SearchType, SortOptionType,Page } from "@/types/search";
 import convertMilliToDay from "@/utils/convertMilliToDay";
 import snackbar from "@/utils/snackbar";
 import apiFetch, { getApiErrorMessage } from "@/utils/apiFetch";
-import { useWeatherStore } from "@/store/Weather";
+import { useWeatherTheme } from "@/store/Weather";
 
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import SearchIcon from "@mui/icons-material/Search";
@@ -61,7 +61,7 @@ type SubmittedSearch = {
 };
 
 const SearchBox = () => {
-  const isSnowing = useWeatherStore((state) => state.isSnowing);
+  const weatherTheme = useWeatherTheme();
   const router = useRouter();
   const [searchInput, setSearchInput] = useState("");
   const [searchOptionA2, setSearchOptionA2] = useState("");
@@ -380,7 +380,7 @@ const SearchBox = () => {
   return (
     <Box
       sx={{
-        backgroundColor: isSnowing ? "#6E655C" : "#F2EDD7",
+        backgroundColor: weatherTheme.background,
         position: isSearchButtonClicked
           ? { xs: "fixed", md: "relative" }
           : "relative",
@@ -441,7 +441,7 @@ const SearchBox = () => {
         sx={{
           fontWeight: 700,
           my: 2,
-          color: isSnowing ? "#F2EDD7" : "#755139",
+          color: weatherTheme.text,
            width: isSearchButtonClicked || isLoading
           ? { xs: "90vw", sm: "95vw", md: "100%" }
           : "auto",

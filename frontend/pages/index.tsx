@@ -8,8 +8,10 @@ import SearchBox from "@/components/templates/SearchBox";
 import NoticeBar from "@/components/atoms/NoticeBar";
 import Snowfall from "@/components/atoms/Snowfall";
 import ChristmasTree from "@/components/atoms/ChristmasTree";
-import useSnowCheck from "@/hooks/useSnowCheck";
-import { useWeatherStore } from "@/store/Weather";
+import Rainfall from "@/components/atoms/Rainfall";
+import SnowPile from "@/components/atoms/SnowPile";
+import useWeatherCheck from "@/hooks/useWeatherCheck";
+import { useWeatherStore, useWeatherTheme } from "@/store/Weather";
 
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import SearchIcon from "@mui/icons-material/Search";
@@ -19,8 +21,9 @@ import * as gtag from "../utils/gtag";
 export default function Home() {
   const [isSearchBox, setIsSearchBox] = useState(true);
   const [noticeHeight, setNoticeHeight] = useState(0);
-  const isSnowing = useWeatherStore((state) => state.isSnowing);
-  useSnowCheck();
+  const weather = useWeatherStore((state) => state.weather);
+  const theme = useWeatherTheme();
+  useWeatherCheck();
 
   useEffect(() => {
     window.onbeforeunload = async (event) => {
@@ -52,19 +55,25 @@ export default function Home() {
         height: "var(--app-height, 100dvh)",
         "--notice-height": `${noticeHeight}px`,
         "--content-height": "calc(var(--app-height, 100dvh) - var(--notice-height))",
-        backgroundColor: isSnowing ? "#6E655C" : "#F2EDD7",
+        backgroundColor: theme.background,
         overflow: "hidden",
       }}
     >
-      {isSnowing && <Snowfall />}
-      {isSnowing && <ChristmasTree />}
+      {weather === "snow" && (
+        <>
+          <Snowfall />
+          <SnowPile />
+          <ChristmasTree />
+        </>
+      )}
+      {weather === "rain" && <Rainfall />}
       <NoticeBar onHeightChange={setNoticeHeight} />
 
       <Grid
         container
         sx={{
           display: "flex",
-          backgroundColor: isSnowing ? "#6E655C" : "#F2EDD7",
+          backgroundColor: theme.background,
           width: "100%",
           flex: 1,
           minHeight: 0,
