@@ -23,7 +23,7 @@ const CustomDialog = ({
     <DialogActions
       sx={{
         button: {
-          color: "#755139",
+          color: "var(--accent, #755139)",
           ":hover": { bgcolor: "transparent" },
         },
       }}

@@ -6,7 +6,7 @@ const CustomLoading = ({ isLoading }: { isLoading: boolean }) => {
     <Box
       sx={{
         display: isLoading ? "block" : "none",
-        svg: { color: "#755139" },
+        svg: { color: "var(--accent, #755139)" },
         textAlign: "center",
       }}
     >

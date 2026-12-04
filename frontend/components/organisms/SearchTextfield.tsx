@@ -163,7 +163,7 @@ const SearchTextfield = ({
             top: isOpenSearchTools ? "132px" : "4px",
             right: isOpenSearchTools ? "8px" : "12px",
             minWidth: 0,
-            bgcolor: isOpenSearchTools ? "#755139" : "transparent",
+            bgcolor: isOpenSearchTools ? "var(--accent, #755139)" : "transparent",
             color: isOpenSearchTools ? "white" : "gray",
             transition: ".5s",
             px: isOpenSearchTools ? 11 : 1,
@@ -171,10 +171,10 @@ const SearchTextfield = ({
             width: isOpenSearchTools ? "97%" : 0,
 
             ":active": {
-              bgcolor: isOpenSearchTools ? "#755139" : "transparent",
+              bgcolor: isOpenSearchTools ? "var(--accent, #755139)" : "transparent",
             },
             ":hover": {
-              bgcolor: isOpenSearchTools ? "#755139" : "transparent",
+              bgcolor: isOpenSearchTools ? "var(--accent, #755139)" : "transparent",
             },
             ":disabled": {
               opacity: 0.8,
@@ -209,7 +209,7 @@ const SearchTextfield = ({
         <Box sx={{ display: "flex", width: "100%", my: 1, gap: 0.5 }}>
           <Box
             sx={{
-              backgroundColor: "#755139",
+              backgroundColor: "var(--accent, #755139)",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -254,7 +254,7 @@ const SearchTextfield = ({
         <Box sx={{ display: "flex", width: "100%", my: 1, gap: 0.5 }}>
           <Box
             sx={{
-              backgroundColor: "#755139",
+              backgroundColor: "var(--accent, #755139)",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -299,7 +299,7 @@ const SearchTextfield = ({
         <Box sx={{ display: "flex", width: "100%", my: 1, gap: 1 }}>
           <Box
             sx={{
-              backgroundColor: "#755139",
+              backgroundColor: "var(--accent, #755139)",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -327,9 +327,9 @@ const SearchTextfield = ({
               disabled={checkIsEmptyInput() || isLoading}
               onClick={handleDeleteAllInput}
               sx={{
-                bgcolor: "#755139",
-                ":active": { bgcolor: "#755139" },
-                ":hover": { bgcolor: "#755139" },
+                bgcolor: "var(--accent, #755139)",
+                ":active": { bgcolor: "var(--accent, #755139)" },
+                ":hover": { bgcolor: "var(--accent, #755139)" },
               }}
             >
               입력 지우기
@@ -339,10 +339,10 @@ const SearchTextfield = ({
               disabled={isLoading}
               sx={{
                 flex: 1,
-                bgcolor: "#755139",
+                bgcolor: "var(--accent, #755139)",
 
-                ":active": { bgcolor: "#755139" },
-                ":hover": { bgcolor: "#755139" },
+                ":active": { bgcolor: "var(--accent, #755139)" },
+                ":hover": { bgcolor: "var(--accent, #755139)" },
               }}
               onClick={handleChangeOtherSearch}
             >

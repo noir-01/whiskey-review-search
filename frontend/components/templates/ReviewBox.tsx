@@ -254,7 +254,7 @@ const ReviewBox = () => {
                         opacity: activeStep === index ? 1 : 0.4,
                       },
                       ...(theme.isDark && {
-                        ".MuiStepIcon-text": { fill: "#755139" },
+                        ".MuiStepIcon-text": { fill: "var(--accent, #755139)" },
                         ".MuiStepLabel-label, .MuiStepLabel-label.Mui-active, .MuiStepLabel-label.Mui-completed":
                           { color: theme.text },
                       }),
@@ -275,7 +275,7 @@ const ReviewBox = () => {
               variant="contained"
               disabled={activeStep === 0}
               onClick={handleBack}
-              sx={{ color: "#755139", fontWeight: 700, flex: 1 }}
+              sx={{ color: "var(--accent, #755139)", fontWeight: 700, flex: 1 }}
             >
               Back
             </Button>
@@ -288,10 +288,10 @@ const ReviewBox = () => {
                 flex: 1,
                 color: "white",
                 fontWeight: 700,
-                bgcolor: "#755139",
+                bgcolor: "var(--accent, #755139)",
 
-                ":active": { bgcolor: "#755139" },
-                ":hover": { bgcolor: "#755139" },
+                ":active": { bgcolor: "var(--accent, #755139)" },
+                ":hover": { bgcolor: "var(--accent, #755139)" },
               }}
             >
               {activeStep === steps.length - 1 ? "Result" : "Next"}

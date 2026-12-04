@@ -25,6 +25,18 @@ export default function Home() {
   const theme = useWeatherTheme();
   useWeatherCheck();
 
+  // 버튼 등 강조색과 연한 바탕색을 날씨에 맞춤.
+  // 다이얼로그처럼 body에 붙는 요소도 받도록 html에 설정
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--accent", theme.accent);
+    root.style.setProperty("--surface", theme.surface);
+    return () => {
+      root.style.removeProperty("--accent");
+      root.style.removeProperty("--surface");
+    };
+  }, [theme.accent, theme.surface]);
+
   useEffect(() => {
     window.onbeforeunload = async (event) => {
       event.preventDefault();
@@ -119,7 +131,7 @@ export default function Home() {
                 position: "fixed",
                 top: "calc(var(--notice-height) + 16px)",
                 right: "20px",
-                backgroundColor: "#F2EDD7",
+                backgroundColor: "var(--surface, #F2EDD7)",
                 cursor: "pointer",
                 zIndex: 10,
                 p: 1,
@@ -127,7 +139,7 @@ export default function Home() {
                 boxShadow: "2px 2px 6px 2px rgba(0, 0, 0, 0.25)",
                 transition: "top 0.3s ease",
 
-                ":hover": { backgroundColor: "#F2EDD7" },
+                ":hover": { backgroundColor: "var(--surface, #F2EDD7)" },
               }}
             >
               <Box
@@ -137,8 +149,8 @@ export default function Home() {
                   fontSize: "12px",
                   fontWeight: 700,
                   alignItems: "center",
-                  color: "#755139",
-                  svg: { fontSize: "16px", color: "#755139" },
+                  color: "var(--accent, #755139)",
+                  svg: { fontSize: "16px", color: "var(--accent, #755139)" },
                 }}
               >
                 {isSearchBox ? <BorderColorIcon /> : <SearchIcon />}

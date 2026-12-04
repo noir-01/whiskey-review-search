@@ -26,6 +26,8 @@ export interface ElementChartProps {
   nameList: string[];
   valueList: number[];
   isHideLabel?: boolean;
+  // 지정하면 날씨와 상관없이 이 색으로 그림 (저장 이미지용)
+  color?: string;
 }
 
 export interface ResultStepProps {

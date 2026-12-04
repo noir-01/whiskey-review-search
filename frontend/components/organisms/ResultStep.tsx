@@ -164,6 +164,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
     >
       <Box
         id="your-component-id"
+        // 저장 이미지는 날씨와 상관없이 원래 갈색 디자인 유지
         sx={{
           backgroundColor: "#755139",
           p: 1,
@@ -273,6 +274,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
                       <ElementChart
                         id={`${step}`}
                         isHideLabel
+                        color="#755139"
                         nameList={getNameList(reviewList[step].elementList)}
                         valueList={getValueList(reviewList[step].elementList)}
                       />

@@ -11,6 +11,7 @@ import {
   RadialLinearScale,
 } from "chart.js";
 
+import { useWeatherTheme } from "@/store/Weather";
 import type { ElementChartProps } from "@/types/review";
 
 const ElementChart = ({
@@ -18,8 +19,12 @@ const ElementChart = ({
   nameList,
   valueList,
   isHideLabel,
+  color,
 }: ElementChartProps) => {
   const isBarType = useMemo(() => nameList.length < 3, [nameList.length]);
+  // 캔버스라 CSS 변수를 못 쓰므로 날씨 강조색을 직접 넘김
+  const { accent: themeAccent } = useWeatherTheme();
+  const accent = color ?? themeAccent;
 
   useEffect(() => {
     Chart.register(
@@ -41,8 +46,9 @@ const ElementChart = ({
           {
             data: valueList,
             label: "Applied",
-            borderColor: "#755139",
-            backgroundColor: "rgb(117,81,57,0.3)",
+            borderColor: accent,
+            // 강조색 30% 투명도
+            backgroundColor: `${accent}4D`,
             borderWidth: 2,
             pointBackgroundColor: "rgb(255, 99, 132)",
             pointBorderColor: "#fff",
@@ -70,7 +76,7 @@ const ElementChart = ({
     });
 
     return () => myChart.destroy();
-  }, [id, isBarType, isHideLabel, nameList, valueList]);
+  }, [id, isBarType, isHideLabel, nameList, valueList, accent]);
 
   return <canvas id={id}></canvas>;
 };
