@@ -7,6 +7,7 @@ import ReviewBox from "@/components/templates/ReviewBox";
 import SearchBox from "@/components/templates/SearchBox";
 import NoticeBar from "@/components/atoms/NoticeBar";
 import Snowfall from "@/components/atoms/Snowfall";
+import ChristmasTree from "@/components/atoms/ChristmasTree";
 import useSnowCheck from "@/hooks/useSnowCheck";
 import { useWeatherStore } from "@/store/Weather";
 
@@ -56,6 +57,7 @@ export default function Home() {
       }}
     >
       {isSnowing && <Snowfall />}
+      {isSnowing && <ChristmasTree />}
       <NoticeBar onHeightChange={setNoticeHeight} />
 
       <Grid
