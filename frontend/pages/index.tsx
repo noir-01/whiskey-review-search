@@ -15,7 +15,7 @@ import { useWeatherStore, useWeatherTheme } from "@/store/Weather";
 
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import SearchIcon from "@mui/icons-material/Search";
- 
+
 import * as gtag from "../utils/gtag";
 
 export default function Home() {
@@ -43,7 +43,6 @@ export default function Home() {
     return () => {
       router.events.off("routeChangeComplete", handleRouteChange);
     };
-    
   }, [router]);
 
   return (
@@ -54,7 +53,8 @@ export default function Home() {
         width: "100%",
         height: "var(--app-height, 100dvh)",
         "--notice-height": `${noticeHeight}px`,
-        "--content-height": "calc(var(--app-height, 100dvh) - var(--notice-height))",
+        "--content-height":
+          "calc(var(--app-height, 100dvh) - var(--notice-height))",
         backgroundColor: theme.background,
         overflow: "hidden",
       }}
@@ -63,81 +63,91 @@ export default function Home() {
         <>
           <Snowfall />
           <SnowPile />
-          <ChristmasTree />
         </>
       )}
       {weather === "rain" && <Rainfall />}
       <NoticeBar onHeightChange={setNoticeHeight} />
 
-      <Grid
-        container
-        sx={{
-          display: "flex",
-          backgroundColor: theme.background,
-          width: "100%",
-          flex: 1,
-          minHeight: 0,
-          justifyContent: "space-evenly",
-          overflow: "auto",
-        }}
-      >
-        <Grid
-          item
-          xs={0}
-          md={5.5}
-          sx={{
-            display: { xs: !isSearchBox ? "none" : "flex", md: "flex" },
-            justifyContent: "center",
-          }}
-        >
-          <SearchBox />
-        </Grid>
-        <Grid
-          item
-          xs={11}
-          md={5.5}
-          sx={{
-            display: { xs: isSearchBox ? "none" : "flex", md: "flex" },
-            justifyContent: "center",
-          }}
-        >
-          <ReviewBox />
-        </Grid>
-
+      {/* 스크롤 영역. 안쪽 Box가 내용 전체 높이를 가지므로 트리가 내용 맨 아래에 붙어 함께 스크롤됨 */}
+      <Box sx={{ flex: 1, minHeight: 0, overflow: "auto" }}>
         <Box
-          onClick={() => setIsSearchBox(!isSearchBox)}
           sx={{
-            display: { xs: "block", md: "none" },
-            position: "fixed",
-            top: "calc(var(--notice-height) + 16px)",
-            right: "20px",
-            backgroundColor: "#F2EDD7",
-            cursor: "pointer",
-            zIndex: 10,
-            p: 1,
-            borderRadius: 10,
-            boxShadow: "2px 2px 6px 2px rgba(0, 0, 0, 0.25)",
-            transition: "top 0.3s ease",
-
-            ":hover": { backgroundColor: "#F2EDD7" },
+            position: "relative",
+            minHeight: "100%",
+            display: "flex",
+            flexDirection: "column",
           }}
         >
-          <Box
+          {weather === "snow" && <ChristmasTree />}
+          <Grid
+            container
             sx={{
               display: "flex",
-              gap: 0.5,
-              fontSize: "12px",
-              fontWeight: 700,
-              alignItems: "center",
-              color: "#755139",
-              svg: { fontSize: "16px", color: "#755139" },
+              backgroundColor: theme.background,
+              width: "100%",
+              flex: 1,
+              justifyContent: "space-evenly",
             }}
           >
-            {isSearchBox ? <BorderColorIcon /> : <SearchIcon />}
-            {isSearchBox ? "리뷰 작성하기" : "리뷰 검색하기"}
-          </Box>
+            <Grid
+              item
+              xs={0}
+              md={5.5}
+              sx={{
+                display: { xs: !isSearchBox ? "none" : "flex", md: "flex" },
+                justifyContent: "center",
+              }}
+            >
+              <SearchBox />
+            </Grid>
+            <Grid
+              item
+              xs={11}
+              md={5.5}
+              sx={{
+                display: { xs: isSearchBox ? "none" : "flex", md: "flex" },
+                justifyContent: "center",
+              }}
+            >
+              <ReviewBox />
+            </Grid>
+
+            <Box
+              onClick={() => setIsSearchBox(!isSearchBox)}
+              sx={{
+                display: { xs: "block", md: "none" },
+                position: "fixed",
+                top: "calc(var(--notice-height) + 16px)",
+                right: "20px",
+                backgroundColor: "#F2EDD7",
+                cursor: "pointer",
+                zIndex: 10,
+                p: 1,
+                borderRadius: 10,
+                boxShadow: "2px 2px 6px 2px rgba(0, 0, 0, 0.25)",
+                transition: "top 0.3s ease",
+
+                ":hover": { backgroundColor: "#F2EDD7" },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 0.5,
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  alignItems: "center",
+                  color: "#755139",
+                  svg: { fontSize: "16px", color: "#755139" },
+                }}
+              >
+                {isSearchBox ? <BorderColorIcon /> : <SearchIcon />}
+                {isSearchBox ? "리뷰 작성하기" : "리뷰 검색하기"}
+              </Box>
+            </Box>
+          </Grid>
         </Box>
-      </Grid>
+      </Box>
     </Box>
   );
 }

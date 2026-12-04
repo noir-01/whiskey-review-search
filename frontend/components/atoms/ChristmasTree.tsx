@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
+import snowBurst from "@/utils/snowBurst";
 
 const TREE = String.raw`        ★
        /o\
@@ -34,7 +35,7 @@ const pickLit = () => {
   return lit;
 };
 
-// 눈 오는 날 화면 왼쪽 아래 구석에 띄우는 아스키 트리 장식. 클릭을 막지 않음.
+// 눈 오는 날 화면 왼쪽 아래 구석에 띄우는 아스키 트리 장식. 누르면 눈이 튀김.
 // 1초마다 장식 일부가 금색으로 반짝이고, 꼭대기 별은 천천히 깜빡임.
 // 화면이 좁은 모바일에서는 내용과 겹치므로 숨김.
 const ChristmasTree = () => {
@@ -51,14 +52,15 @@ const ChristmasTree = () => {
     <Box
       component="pre"
       aria-hidden
+      onClick={(e) => snowBurst(e.clientX, e.clientY)}
       sx={{
         display: { xs: "none", md: "block" },
-        position: "fixed",
+        position: "absolute",
         left: 24,
         bottom: 28,
         zIndex: 4,
         m: 0,
-        pointerEvents: "none",
+        cursor: "pointer",
         userSelect: "none",
         fontFamily: "monospace",
         fontSize: 13,
