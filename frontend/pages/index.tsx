@@ -6,6 +6,7 @@ import Grid from "@mui/material/Grid";
 import ReviewBox from "@/components/templates/ReviewBox";
 import SearchBox from "@/components/templates/SearchBox";
 import NoticeBar from "@/components/atoms/NoticeBar";
+import Snowfall from "@/components/atoms/Snowfall";
 
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import SearchIcon from "@mui/icons-material/Search";
@@ -46,17 +47,18 @@ export default function Home() {
         height: "var(--app-height, 100dvh)",
         "--notice-height": `${noticeHeight}px`,
         "--content-height": "calc(var(--app-height, 100dvh) - var(--notice-height))",
-        backgroundColor: "#F2EDD7",
+        backgroundColor: "#6E655C",
         overflow: "hidden",
       }}
     >
+      <Snowfall />
       <NoticeBar onHeightChange={setNoticeHeight} />
 
       <Grid
         container
         sx={{
           display: "flex",
-          backgroundColor: "#F2EDD7",
+          backgroundColor: "#6E655C",
           width: "100%",
           flex: 1,
           minHeight: 0,

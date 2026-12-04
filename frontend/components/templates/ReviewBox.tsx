@@ -96,7 +96,7 @@ const ReviewBox = () => {
     >
       <Typography
         variant="h5"
-        sx={{ fontWeight: 700, mb: 2, color: "#755139" }}
+        sx={{ fontWeight: 700, mb: 2, color: "#F2EDD7" }}
       >
         리뷰 작성하기
       </Typography>
@@ -242,13 +242,16 @@ const ReviewBox = () => {
                     sx={{
                       cursor: "pointer",
                       circle: {
-                        color: "#755139",
+                        color: "#F2EDD7",
                         opacity: activeStep === index ? 1 : 0.4,
                       },
                       path: {
-                        color: "#755139",
+                        color: "#F2EDD7",
                         opacity: activeStep === index ? 1 : 0.4,
                       },
+                      ".MuiStepIcon-text": { fill: "#755139" },
+                      ".MuiStepLabel-label, .MuiStepLabel-label.Mui-active, .MuiStepLabel-label.Mui-completed":
+                        { color: "#F2EDD7" },
                     }}
                   >
                     {label}
@@ -260,6 +263,7 @@ const ReviewBox = () => {
 
           <Box sx={{ display: "flex", flexDirection: "row", mb: 1.5, gap: 1 }}>
             <Button
+              className="snow-cap"
               size="small"
               color="inherit"
               variant="contained"
@@ -270,6 +274,7 @@ const ReviewBox = () => {
               Back
             </Button>
             <Button
+              className="snow-cap"
               size="small"
               variant="contained"
               onClick={handleNext}

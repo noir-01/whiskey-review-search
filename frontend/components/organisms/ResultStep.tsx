@@ -299,7 +299,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
             onClick={onClick}
             disabled={disabled}
             sx={{
-              color: "#755139",
+              color: "#F2EDD7",
               fontWeight: 700,
               textTransform: "none",
               svg: { mr: 0.5 },

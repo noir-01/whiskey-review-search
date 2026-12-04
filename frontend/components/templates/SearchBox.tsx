@@ -378,7 +378,7 @@ const SearchBox = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "#F2EDD7",
+        backgroundColor: "#6E655C",
         position: isSearchButtonClicked
           ? { xs: "fixed", md: "relative" }
           : "relative",
@@ -439,7 +439,7 @@ const SearchBox = () => {
         sx={{
           fontWeight: 700,
           my: 2,
-          color: "#755139",
+          color: "#F2EDD7",
            width: isSearchButtonClicked || isLoading
           ? { xs: "90vw", sm: "95vw", md: "100%" }
           : "auto",

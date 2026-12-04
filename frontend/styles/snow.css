@@ -1,0 +1,41 @@
+/* 버튼 위에 눈이 소복이 쌓인 효과. 버튼에 className="snow-cap" 추가 */
+.snow-cap {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* 버튼 윗면을 덮는 눈 */
+.snow-cap::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 2px;
+  right: 2px;
+  top: -5px;
+  height: 9px;
+  background: #fff;
+  border-radius: 10px 12px 4px 4px / 7px 8px 4px 4px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.15),
+    inset 0 -2px 0 rgba(170, 195, 220, 0.5);
+  pointer-events: none;
+}
+
+/* 울퉁불퉁하게 솟은 눈더미 */
+.snow-cap::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 6px;
+  right: 6px;
+  top: -9px;
+  height: 6px;
+  background:
+    radial-gradient(ellipse 12px 5px at 12% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 18px 6px at 40% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 10px 4px at 66% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 15px 5px at 88% 100%, #fff 96%, transparent 100%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
