@@ -49,7 +49,7 @@ const ReviewSlider = ({
         if (typeof value === "number") handleChangeElementValue(title, value);
       }}
       value={value}
-      sx={{ color: "#755139" }}
+      sx={{ color: "var(--accent, #755139)" }}
     />
     <CloseIcon
       onClick={() => onClick(title)}

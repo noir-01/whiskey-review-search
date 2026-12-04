@@ -13,12 +13,16 @@ import ResultStep from "@/components/organisms/ResultStep";
 import ReviewStepper from "@/components/organisms/ReviewStepper";
 import { useReviewStore } from "@/store/MemoReview";
 import { useWhiskeyStore } from "@/store/MemoWhiskey";
+import { useWeatherStore, useWeatherTheme } from "@/store/Weather";
 import snackbar from "@/utils/snackbar";
 import Autocomplete from "@mui/material/Autocomplete";
 import { useQuery } from "@tanstack/react-query";
 import { TextField } from "@mui/material";
 
 const ReviewBox = () => {
+  const isSnowing = useWeatherStore((state) => state.weather === "snow");
+  const theme = useWeatherTheme();
+  const titleColor = theme.text;
   const { resetReviewList } = useReviewStore();
   const { whiskey, resetWhiskey, updateWhiskey } = useWhiskeyStore();
 
@@ -96,7 +100,7 @@ const ReviewBox = () => {
     >
       <Typography
         variant="h5"
-        sx={{ fontWeight: 700, mb: 2, color: "#755139" }}
+        sx={{ fontWeight: 700, mb: 2, color: titleColor }}
       >
         리뷰 작성하기
       </Typography>
@@ -242,13 +246,18 @@ const ReviewBox = () => {
                     sx={{
                       cursor: "pointer",
                       circle: {
-                        color: "#755139",
+                        color: titleColor,
                         opacity: activeStep === index ? 1 : 0.4,
                       },
                       path: {
-                        color: "#755139",
+                        color: titleColor,
                         opacity: activeStep === index ? 1 : 0.4,
                       },
+                      ...(theme.isDark && {
+                        ".MuiStepIcon-text": { fill: "var(--accent, #755139)" },
+                        ".MuiStepLabel-label, .MuiStepLabel-label.Mui-active, .MuiStepLabel-label.Mui-completed":
+                          { color: theme.text },
+                      }),
                     }}
                   >
                     {label}
@@ -260,16 +269,18 @@ const ReviewBox = () => {
 
           <Box sx={{ display: "flex", flexDirection: "row", mb: 1.5, gap: 1 }}>
             <Button
+              className={isSnowing ? "snow-cap" : undefined}
               size="small"
               color="inherit"
               variant="contained"
               disabled={activeStep === 0}
               onClick={handleBack}
-              sx={{ color: "#755139", fontWeight: 700, flex: 1 }}
+              sx={{ color: "var(--accent, #755139)", fontWeight: 700, flex: 1 }}
             >
               Back
             </Button>
             <Button
+              className={isSnowing ? "snow-cap" : undefined}
               size="small"
               variant="contained"
               onClick={handleNext}
@@ -277,10 +288,10 @@ const ReviewBox = () => {
                 flex: 1,
                 color: "white",
                 fontWeight: 700,
-                bgcolor: "#755139",
+                bgcolor: "var(--accent, #755139)",
 
-                ":active": { bgcolor: "#755139" },
-                ":hover": { bgcolor: "#755139" },
+                ":active": { bgcolor: "var(--accent, #755139)" },
+                ":hover": { bgcolor: "var(--accent, #755139)" },
               }}
             >
               {activeStep === steps.length - 1 ? "Result" : "Next"}

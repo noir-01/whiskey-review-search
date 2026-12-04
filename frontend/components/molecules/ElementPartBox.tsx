@@ -13,7 +13,7 @@ const ElementPartBox = ({
 }: ElementPartBoxProps) => (
   <Box
     sx={{
-      backgroundColor: "#F2EDD7",
+      backgroundColor: "var(--surface, #F2EDD7)",
       p: 0.5,
       pb: 0,
       borderRadius: 2,
@@ -40,12 +40,12 @@ const ElementPartBox = ({
             height: { xs: "20px", sm: "24px" },
             minWidth: { xs: "56px", sm: "72px" },
             maxWidth: { xs: "56px", sm: "72px" },
-            backgroundColor: nameList.includes(item) ? "#755139" : "white",
+            backgroundColor: nameList.includes(item) ? "var(--accent, #755139)" : "white",
             color: nameList.includes(item) ? "#ffffff" : "black",
             borderRadius: 4,
 
             ":hover": {
-              backgroundColor: nameList.includes(item) ? "#755139" : "white",
+              backgroundColor: nameList.includes(item) ? "var(--accent, #755139)" : "white",
             },
           }}
           onClick={() => addElement({ name: item, value: 3 })}

@@ -1,4 +1,5 @@
 import type { AppProps } from "next/app";
+import "@/styles/snow.css";
 import Head from "next/head";
 import { SnackbarProvider, closeSnackbar } from "notistack";
 import CssBaseline from "@mui/material/CssBaseline";

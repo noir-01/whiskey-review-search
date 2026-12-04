@@ -95,7 +95,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onHeightChange }) => {
       sx={{
         flexShrink: 0,
         width: "100%",
-        backgroundColor: "#755139",
+        backgroundColor: "var(--accent, #755139)",
         color: "#FFFFFF",
         py: { xs: 0.8, sm: 1 },
         px: { xs: 1.5, sm: 2 },
@@ -122,7 +122,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onHeightChange }) => {
         <CampaignIcon
           sx={{
             fontSize: { xs: 20, sm: 22 },
-            color: "#F2EDD7",
+            color: "var(--surface, #F2EDD7)",
             flexShrink: 0,
           }}
         />
@@ -144,7 +144,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onHeightChange }) => {
             component="span"
             sx={{
               fontWeight: 700,
-              color: "#F2EDD7",
+              color: "var(--surface, #F2EDD7)",
               backgroundColor: "rgba(255,255,255,0.15)",
               px: 0.8,
               py: 0.2,
@@ -164,7 +164,7 @@ const NoticeBar: React.FC<NoticeBarProps> = ({ onHeightChange }) => {
         aria-label="공지 닫기"
         onClick={handleClose}
         sx={{
-          color: "#F2EDD7",
+          color: "var(--surface, #F2EDD7)",
           p: 0.5,
           flexShrink: 0,
           "&:hover": {

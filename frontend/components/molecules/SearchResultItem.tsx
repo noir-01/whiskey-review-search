@@ -24,7 +24,7 @@ const SearchResultItem = ({
       sx={{
         p: 0.5,
         backgroundColor: visitedPostList.includes(searchResultData.id)
-          ? "#755139"
+          ? "var(--accent, #755139)"
           : "white",
         color: visitedPostList.includes(searchResultData.id)
           ? "white"
@@ -37,7 +37,7 @@ const SearchResultItem = ({
 
         ":hover": {
           backgroundColor: visitedPostList.includes(searchResultData.id)
-            ? "#755139"
+            ? "var(--accent, #755139)"
             : "white",
         },
       }}

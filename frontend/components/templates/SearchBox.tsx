@@ -21,6 +21,7 @@ import type { SearchType, SortOptionType,Page } from "@/types/search";
 import convertMilliToDay from "@/utils/convertMilliToDay";
 import snackbar from "@/utils/snackbar";
 import apiFetch, { getApiErrorMessage } from "@/utils/apiFetch";
+import { useWeatherTheme } from "@/store/Weather";
 
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import SearchIcon from "@mui/icons-material/Search";
@@ -60,6 +61,7 @@ type SubmittedSearch = {
 };
 
 const SearchBox = () => {
+  const weatherTheme = useWeatherTheme();
   const router = useRouter();
   const [searchInput, setSearchInput] = useState("");
   const [searchOptionA2, setSearchOptionA2] = useState("");
@@ -378,7 +380,7 @@ const SearchBox = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "#F2EDD7",
+        backgroundColor: weatherTheme.background,
         position: isSearchButtonClicked
           ? { xs: "fixed", md: "relative" }
           : "relative",
@@ -439,7 +441,7 @@ const SearchBox = () => {
         sx={{
           fontWeight: 700,
           my: 2,
-          color: "#755139",
+          color: weatherTheme.text,
            width: isSearchButtonClicked || isLoading
           ? { xs: "90vw", sm: "95vw", md: "100%" }
           : "auto",
@@ -550,7 +552,7 @@ const SearchBox = () => {
             <Box sx={{ display: "flex", width: "100%", my: 1, gap: 0.5 }}>
               <Box
                 sx={{
-                  backgroundColor: "#755139",
+                  backgroundColor: "var(--accent, #755139)",
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
@@ -595,7 +597,7 @@ const SearchBox = () => {
             <Box sx={{ display: "flex", width: "100%", my: 1, gap: 0.5 }}>
               <Box
                 sx={{
-                  backgroundColor: "#755139",
+                  backgroundColor: "var(--accent, #755139)",
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
@@ -640,7 +642,7 @@ const SearchBox = () => {
             <Box sx={{ display: "flex", width: "100%", my: 1, gap: 1 }}>
               <Box
                 sx={{
-                  backgroundColor: "#755139",
+                  backgroundColor: "var(--accent, #755139)",
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
@@ -666,7 +668,7 @@ const SearchBox = () => {
             <Box sx={{ display: "flex", width: "100%", my: 1, gap: 1 }}>
               <Box
                 sx={{
-                  backgroundColor: "#755139",
+                  backgroundColor: "var(--accent, #755139)",
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
@@ -694,9 +696,9 @@ const SearchBox = () => {
                 onClick={handleDeleteAllInput}
                 sx={{
                   display: "flex",
-                  bgcolor: "#755139",
-                  ":active": { bgcolor: "#755139" },
-                  ":hover": { bgcolor: "#755139" },
+                  bgcolor: "var(--accent, #755139)",
+                  ":active": { bgcolor: "var(--accent, #755139)" },
+                  ":hover": { bgcolor: "var(--accent, #755139)" },
                 }}
               >
                 입력 지우기
@@ -705,7 +707,7 @@ const SearchBox = () => {
             <Box sx={{ display: "flex", width: "100%", my: 1, gap: 1 }}>
               <Box
                 sx={{
-                  backgroundColor: "#755139",
+                  backgroundColor: "var(--accent, #755139)",
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
@@ -731,9 +733,9 @@ const SearchBox = () => {
                 variant="contained"
                 disabled={isLoading}
                 sx={{
-                  bgcolor: "#755139",
-                  ":active": { bgcolor: "#755139" },
-                  ":hover": { bgcolor: "#755139" },
+                  bgcolor: "var(--accent, #755139)",
+                  ":active": { bgcolor: "var(--accent, #755139)" },
+                  ":hover": { bgcolor: "var(--accent, #755139)" },
                 }}
                 onClick={() => setIsOtherSearch(!isOtherSearch)}
               >
@@ -748,8 +750,8 @@ const SearchBox = () => {
                 mt: 1,
                 width: "100%",
                 justifyContent: "space-between",
-                color: "#755139",
-                borderColor: "#755139",
+                color: "var(--accent, #755139)",
+                borderColor: "var(--accent, #755139)",
                 fontSize: "0.8rem",
               }}
               variant="outlined"
@@ -770,7 +772,7 @@ const SearchBox = () => {
               <Box sx={{ display: "flex", width: "100%", mt: 1, mb: 0, gap: 1.5, alignItems: "center" }}>
                 <Box
                   sx={{
-                    backgroundColor: "#755139",
+                    backgroundColor: "var(--accent, #755139)",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
@@ -801,7 +803,7 @@ const SearchBox = () => {
                         size="small"
                         checked={selectedLiquorGallId === ""}
                         onChange={() => setSelectedLiquorGallId("")}
-                        sx={{ color: "#755139", "&.Mui-checked": { color: "#755139" }, py: 0, px: "2px" }}
+                        sx={{ color: "var(--accent, #755139)", "&.Mui-checked": { color: "var(--accent, #755139)" }, py: 0, px: "2px" }}
                       />
                     }
                     label="대표 리뷰"
@@ -815,7 +817,7 @@ const SearchBox = () => {
                           size="small"
                           checked={selectedLiquorGallId === gallId}
                           onChange={() => setSelectedLiquorGallId(gallId)}
-                          sx={{ color: "#755139", "&.Mui-checked": { color: "#755139" }, py: 0, px: "2px" }}
+                          sx={{ color: "var(--accent, #755139)", "&.Mui-checked": { color: "var(--accent, #755139)" }, py: 0, px: "2px" }}
                         />
                       }
                       label={gallName}
@@ -829,7 +831,7 @@ const SearchBox = () => {
               <Box sx={{ display: "flex", width: "100%", mt: 1, mb: 0, gap: 1.5, alignItems: "center" }}>
                 <Box
                   sx={{
-                    backgroundColor: "#755139",
+                    backgroundColor: "var(--accent, #755139)",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
@@ -867,7 +869,7 @@ const SearchBox = () => {
                               : new Set(ALL_OTHER_GALL_IDS)
                           )
                         }
-                        sx={{ color: "#755139", "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: "#755139" }, py: 0, px: "2px" }}
+                        sx={{ color: "var(--accent, #755139)", "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: "var(--accent, #755139)" }, py: 0, px: "2px" }}
                       />
                     }
                     label="전체"
@@ -888,7 +890,7 @@ const SearchBox = () => {
                               return next;
                             })
                           }
-                          sx={{ color: "#755139", "&.Mui-checked": { color: "#755139" }, py: 0, px: "2px" }}
+                          sx={{ color: "var(--accent, #755139)", "&.Mui-checked": { color: "var(--accent, #755139)" }, py: 0, px: "2px" }}
                         />
                       }
                       label={GALL_NAME_MAP[gallId]}
@@ -907,16 +909,16 @@ const SearchBox = () => {
                 mt: 1,
                 mb: 1,
                 width: "100%",
-                bgcolor: "#755139",
+                bgcolor: "var(--accent, #755139)",
                 color: "white",
                 height: "36px",
                 fontWeight: 700,
 
                 ":active": {
-                  bgcolor: "#755139",
+                  bgcolor: "var(--accent, #755139)",
                 },
                 ":hover": {
-                  bgcolor: "#755139",
+                  bgcolor: "var(--accent, #755139)",
                 },
                 ":disabled": {
                   opacity: 0.8,
@@ -1096,7 +1098,7 @@ const SearchBox = () => {
                         sx={{
                           p: 0.5,
                           backgroundColor: visitedPostList.includes(item.id)
-                            ? "#755139"
+                            ? "var(--accent, #755139)"
                             : "white",
                           color: visitedPostList.includes(item.id)
                             ? "white"
@@ -1109,7 +1111,7 @@ const SearchBox = () => {
 
                           ":hover": {
                             backgroundColor: visitedPostList.includes(item.id)
-                              ? "#755139"
+                              ? "var(--accent, #755139)"
                               : "white",
                           },
                         }}

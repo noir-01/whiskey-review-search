@@ -11,6 +11,7 @@ import ElementChart from "@/components/molecules/ElementChart";
 import CustomDialog from "@/components/molecules/CustomDialog";
 import { useReviewStore } from "@/store/MemoReview";
 import { useWhiskeyStore } from "@/store/MemoWhiskey";
+import { useWeatherTheme } from "@/store/Weather";
 import type { ElementType, ResultStepProps } from "@/types/review";
 import formattedTodayDate from "@/utils/formattedTodayDate";
 import snackbar from "@/utils/snackbar";
@@ -26,6 +27,7 @@ import TaskAltRoundedIcon from "@mui/icons-material/TaskAltRounded";
 const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
   const { reviewList } = useReviewStore();
   const { whiskey } = useWhiskeyStore();
+  const theme = useWeatherTheme();
 
   const [isOpenResetCheckDialog, setIsOpenResetCheckDialog] = useState(false);
   const [isOpenPushDialog, setIsOpenPushDialog] = useState(false);
@@ -162,6 +164,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
     >
       <Box
         id="your-component-id"
+        // 저장 이미지는 날씨와 상관없이 원래 갈색 디자인 유지
         sx={{
           backgroundColor: "#755139",
           p: 1,
@@ -271,6 +274,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
                       <ElementChart
                         id={`${step}`}
                         isHideLabel
+                        color="#755139"
                         nameList={getNameList(reviewList[step].elementList)}
                         valueList={getValueList(reviewList[step].elementList)}
                       />
@@ -299,7 +303,7 @@ const ResultStep = ({ handleBack, handleReset }: ResultStepProps) => {
             onClick={onClick}
             disabled={disabled}
             sx={{
-              color: "#755139",
+              color: theme.text,
               fontWeight: 700,
               textTransform: "none",
               svg: { mr: 0.5 },
